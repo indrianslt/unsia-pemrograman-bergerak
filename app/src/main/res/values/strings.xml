@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">My Application 1</string>
+
+    <string name="title_login">Masuk</string>
+    <string name="hint_username">Nama pengguna</string>
+    <string name="action_login">Masuk</string>
+    <string name="error_username_empty">Nama pengguna wajib diisi</string>
+
+    <string name="title_dashboard">Dashboard</string>
+    <string name="greeting_format">Selamat datang, %1$s</string>
+    <string name="default_username">Pengguna</string>
+    <string name="label_total_balance">Total Saldo Kas</string>
+    <string name="label_total_income">Total Pemasukan</string>
+    <string name="label_total_expense">Total Pengeluaran</string>
+    <string name="label_main_menu">Menu Utama</string>
+    <string name="menu_income">Catat Pemasukan</string>
+    <string name="menu_expense">Catat Pengeluaran</string>
+    <string name="menu_history">Riwayat Transaksi</string>
+    <string name="menu_report">Laporan &amp; Kategori</string>
+    <string name="fab_add_transaction">Tambah Transaksi Baru</string>
+
+    <string name="action_profile">Profil</string>
+    <string name="action_logout">Logout</string>
+    <string name="profile_toast">Profil: %1$s</string>
+    <string name="logout_toast">Anda telah keluar</string>
+
+    <string name="title_transaction_form">Transaksi Baru</string>
+    <string name="title_income_form">Catat Pemasukan</string>
+    <string name="title_expense_form">Catat Pengeluaran</string>
+    <string name="label_transaction_type">Jenis Transaksi</string>
+    <string name="type_income">Masuk</string>
+    <string name="type_expense">Keluar</string>
+    <string name="hint_amount">Nominal (Rp)</string>
+    <string name="label_category">Kategori</string>
+    <string name="hint_note">Keterangan (opsional)</string>
+    <string name="action_save">Simpan</string>
+    <string name="error_amount_empty">Nominal wajib diisi dan lebih dari 0</string>
+    <string name="toast_saved">Transaksi berhasil disimpan</string>
+
+    <string name="title_history">Riwayat Transaksi</string>
+    <string name="history_empty">Belum ada transaksi</string>
+
+    <string name="title_report">Laporan &amp; Kategori</string>
+    <string name="label_cash_flow">Ringkasan Arus Kas</string>
+    <string name="label_per_category">Pengeluaran per Kategori</string>
+    <string name="label_transaction_count">Jumlah transaksi: %1$d</string>
+    <string name="report_category_line">%1$s: %2$s</string>
+    <string name="report_income_format">Total Pemasukan: %1$s</string>
+    <string name="report_expense_format">Total Pengeluaran: %1$s</string>
+    <string name="report_balance_format">Total Saldo Kas: %1$s</string>
+    <string name="report_no_expense">Belum ada pengeluaran</string>
+
+    <string name="amount_income_format">+ %1$s</string>
+    <string name="amount_expense_format">- %1$s</string>
+    <string name="item_meta_format">%1$s · %2$s</string>
+
+    <string-array name="transaction_categories">
+        <item>Gaji</item>
+        <item>Penjualan</item>
+        <item>Makanan &amp; Minuman</item>
+        <item>Transportasi</item>
+        <item>Tagihan</item>
+        <item>Belanja</item>
+        <item>Lainnya</item>
+    </string-array>
+</resources>
