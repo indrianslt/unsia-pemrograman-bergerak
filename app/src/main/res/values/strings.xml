@@ -5,10 +5,33 @@
     <string name="hint_username">Nama pengguna</string>
     <string name="action_login">Masuk</string>
     <string name="error_username_empty">Nama pengguna wajib diisi</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Ulangi password</string>
+    <string name="error_password_empty">Password wajib diisi</string>
+    <string name="error_login_failed">Nama pengguna atau password salah</string>
+    <string name="link_to_register">Belum punya akun? Daftar</string>
+    <string name="label_login_status">Status</string>
+    <string-array name="login_status_options">
+        <item>Admin</item>
+        <item>User</item>
+    </string-array>
+
+    <string name="title_register">Daftar</string>
+    <string name="action_register">Daftar</string>
+    <string name="link_to_login">Sudah punya akun? Masuk</string>
+    <string name="error_password_short">Password minimal %1$d karakter</string>
+    <string name="error_password_mismatch">Password tidak sama</string>
+    <string name="error_username_taken">Nama pengguna sudah terdaftar</string>
+    <string name="toast_register_success">Pendaftaran berhasil, silakan masuk</string>
 
     <string name="title_dashboard">Dashboard</string>
     <string name="greeting_format">Selamat datang, %1$s</string>
+    <string name="status_format">Status: %1$s</string>
     <string name="default_username">Pengguna</string>
+    <string name="nav_home">Ringkasan</string>
+    <string name="nav_transactions">Transaksi</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="transaction_menu_description">Pilih jenis transaksi yang ingin dicatat.</string>
     <string name="label_total_balance">Total Saldo Kas</string>
     <string name="label_total_income">Total Pemasukan</string>
     <string name="label_total_expense">Total Pengeluaran</string>

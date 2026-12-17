@@ -5,25 +5,24 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.fragment.app.Fragment;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-public class DashboardActivity extends AppCompatActivity implements View.OnClickListener {
+public class DashboardActivity extends AppCompatActivity {
 
     public static final String EXTRA_USERNAME = "USERNAME";
-
-    private TextView tvTotalBalance;
-    private TextView tvTotalIncome;
-    private TextView tvTotalExpense;
+    public static final String EXTRA_USER_ROLE = "USER_ROLE";
+    public static final String ROLE_ADMIN = "Admin";
+    public static final String ROLE_USER = "User";
 
     private String username;
+    private String userRole;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,55 +38,31 @@ public class DashboardActivity extends AppCompatActivity implements View.OnClick
         if (TextUtils.isEmpty(username)) {
             username = getString(R.string.default_username);
         }
-        TextView tvGreeting = findViewById(R.id.tvGreeting);
-        tvGreeting.setText(getString(R.string.greeting_format, username));
+        userRole = ROLE_ADMIN.equals(getIntent().getStringExtra(EXTRA_USER_ROLE))
+                ? ROLE_ADMIN : ROLE_USER;
 
-        tvTotalBalance = findViewById(R.id.tvTotalBalance);
-        tvTotalIncome = findViewById(R.id.tvTotalIncome);
-        tvTotalExpense = findViewById(R.id.tvTotalExpense);
+        BottomNavigationView bottomNavigation = findViewById(R.id.bottomNavigation);
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            Fragment fragment;
+            int itemId = item.getItemId();
+            if (itemId == R.id.navigation_home) {
+                fragment = DashboardHomeFragment.newInstance(username, userRole);
+            } else if (itemId == R.id.navigation_transactions) {
+                fragment = new DashboardTransactionsFragment();
+            } else if (itemId == R.id.navigation_history) {
+                fragment = new DashboardHistoryFragment();
+            } else {
+                return false;
+            }
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.dashboardFragmentContainer, fragment)
+                    .commit();
+            return true;
+        });
 
-        findViewById(R.id.cardIncome).setOnClickListener(this);
-        findViewById(R.id.cardExpense).setOnClickListener(this);
-        findViewById(R.id.cardHistory).setOnClickListener(this);
-        findViewById(R.id.cardReport).setOnClickListener(this);
-        FloatingActionButton fab = findViewById(R.id.fabAddTransaction);
-        fab.setOnClickListener(this);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        refreshSummary();
-    }
-
-    private void refreshSummary() {
-        TransactionRepository repo = TransactionRepository.getInstance();
-        tvTotalBalance.setText(MoneyFormat.rupiah(repo.getBalance()));
-        tvTotalIncome.setText(MoneyFormat.rupiah(repo.getTotalIncome()));
-        tvTotalExpense.setText(MoneyFormat.rupiah(repo.getTotalExpense()));
-    }
-
-    @Override
-    public void onClick(View v) {
-        int id = v.getId();
-        Intent intent;
-
-        if (id == R.id.cardIncome) {
-            intent = new Intent(this, TransactionFormActivity.class);
-            intent.putExtra(TransactionFormActivity.EXTRA_TYPE, Transaction.TYPE_INCOME);
-        } else if (id == R.id.cardExpense) {
-            intent = new Intent(this, TransactionFormActivity.class);
-            intent.putExtra(TransactionFormActivity.EXTRA_TYPE, Transaction.TYPE_EXPENSE);
-        } else if (id == R.id.cardHistory) {
-            intent = new Intent(this, TransactionHistoryActivity.class);
-        } else if (id == R.id.cardReport) {
-            intent = new Intent(this, ReportActivity.class);
-        } else if (id == R.id.fabAddTransaction) {
-            intent = new Intent(this, TransactionFormActivity.class);
-        } else {
-            return;
+        if (savedInstanceState == null) {
+            bottomNavigation.setSelectedItemId(R.id.navigation_home);
         }
-        startActivity(intent);
     }
 
     @Override

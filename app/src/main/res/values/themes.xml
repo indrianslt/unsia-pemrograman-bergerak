@@ -14,5 +14,12 @@
         <item name="android:windowBackground">@color/colorBackground</item>
     </style>
 
+    <!-- Tema splash screen: tampil saat aplikasi dibuka, lalu diganti Theme.CashManagement -->
+    <style name="Theme.CashManagement.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.CashManagement</item>
+    </style>
+
     <style name="ThemeOverlay.CashManagement.Toolbar" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar" />
 </resources>
